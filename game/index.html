@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hedgewind Atlas — a wind-up fox maze</title>
+<style>
+  html, body { margin: 0; min-height: 100%; background: #23401f; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center;
+         font-family: system-ui, sans-serif; color: #fff8e7; padding: 12px; box-sizing: border-box; }
+  canvas { width: min(1280px, 100%); height: auto; border-radius: 14px;
+           box-shadow: 0 18px 50px rgba(0,0,0,.45); background: #bfe3a8; }
+  .pad { display: none; gap: 8px; margin-top: 12px; }
+  .pad button { width: 64px; height: 56px; font-size: 24px; border: 0; border-radius: 12px;
+                background: #fff8e7; color: #23401f; cursor: pointer; }
+  @media (pointer: coarse) { .pad { display: flex; } }
+  p { margin: 10px 0 0; font-size: 14px; opacity: .85; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<div class="pad" aria-label="touch controls">
+  <button data-dir="-1,0" aria-label="left">←</button>
+  <button data-dir="0,-1" aria-label="up">↑</button>
+  <button data-dir="0,1" aria-label="down">↓</button>
+  <button data-dir="1,0" aria-label="right">→</button>
+</div>
+<p>Hedgewind Atlas — WASD / arrows, or click a path to walk it. Gather 3 sun-keys, then slip out the Sun Gate. Fully offline.</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
